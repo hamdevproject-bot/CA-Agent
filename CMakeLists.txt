@@ -9,12 +9,16 @@ if(POLICY CMP0167)
     cmake_policy(SET CMP0167 NEW)
 endif()
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
+# qmake can leave generated ui_*.h files in the source root. Do not add that
+# directory implicitly, or those files can shadow CMake's AUTOUIC output.
+set(CMAKE_INCLUDE_CURRENT_DIR OFF)
 set(CMAKE_AUTOUIC_OPTIONS --connections string)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
+# Keep each target's AUTOGEN directory ahead of normal project include paths.
+set(CMAKE_AUTOGEN_USE_SYSTEM_INCLUDE OFF)
 add_compile_definitions(QC_APPDIR=librecad)
 # Suppress WrapVulkanHeaders warning
 set(WrapVulkanHeaders_FIND_QUIETLY ON)
